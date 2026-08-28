@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - AI Chat</title>
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(135deg,
+                    #4f46e5,
+                    #7c3aed);
+
+            padding: 25px;
+        }
+
+        .card {
+
+            width: 100%;
+
+            max-width: 480px;
+
+            padding: 40px 35px;
+
+            background:
+                rgba(255, 255, 255, .15);
+
+            backdrop-filter:
+                blur(20px);
+
+            border:
+                1px solid rgba(255, 255, 255, .25);
+
+            border-radius: 28px;
+
+            color: white;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, .3);
+        }
+
+        .logo {
+
+            text-align: center;
+
+            font-size: 55px;
+        }
+
+        h1 {
+
+            text-align: center;
+
+            margin: 10px 0;
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            opacity: .85;
+
+            margin-bottom: 25px;
+        }
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            margin-bottom: 7px;
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            margin-bottom: 16px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .btn {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            background: white;
+
+            color: #4f46e5;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .message {
+
+            padding: 11px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255, 80, 80, .25);
+
+            text-align: center;
+
+            margin-bottom: 15px;
+        }
+
+        .signin {
+
+            text-align: center;
+
+            margin-top: 22px;
+        }
+
+        .signin a {
+
+            color: white;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+        .back {
+
+            text-align: center;
+
+            margin-top: 15px;
+        }
+
+        .back a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="card">
+
+
+        <div class="logo">
+            🤖
+        </div>
+
+
+        <h1>
+            Create Account
+        </h1>
+
+
+        <p class="subtitle">
+            Join AI Chat Support today
+        </p>
+
+
+        {% if messages %}
+
+        {% for message in messages %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+
+
+        <form method="POST" action="{% url 'signup' %}">
+
+            {% csrf_token %}
+
+
+            <label>
+                Username
+            </label>
+
+            <input type="text" name="username" placeholder="Enter username" required>
+
+
+            <label>
+                Email Address
+            </label>
+
+            <input type="email" name="email" placeholder="Enter email" required>
+
+
+            <label>
+                Password
+            </label>
+
+            <input type="password" name="password" placeholder="Create password" required>
+
+
+            <label>
+                Confirm Password
+            </label>
+
+            <input type="password" name="confirm_password" placeholder="Confirm password" required>
+
+
+            <button type="submit" class="btn">
+                Create Account 🚀
+            </button>
+
+        </form>
+
+
+
+        <div class="signin">
+
+            Already have an account?
+
+            <a href="{% url 'signin' %}">
+                Sign In
+            </a>
+
+        </div>
+
+
+        <div class="back">
+
+            <a href="{% url 'home' %}">
+                ← Back to Home
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

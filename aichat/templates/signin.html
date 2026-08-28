@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In - AI Chat</title>
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(135deg,
+                    #667eea,
+                    #764ba2);
+
+            padding: 25px;
+        }
+
+        .login-card {
+
+            width: 100%;
+
+            max-width: 450px;
+
+            padding: 45px 35px;
+
+            background:
+                rgba(255, 255, 255, .15);
+
+            backdrop-filter:
+                blur(20px);
+
+            border-radius: 30px;
+
+            border:
+                1px solid rgba(255, 255, 255, .25);
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, .3);
+
+            color: white;
+        }
+
+        .logo {
+
+            text-align: center;
+
+            font-size: 65px;
+
+            margin-bottom: 10px;
+        }
+
+        h1 {
+
+            text-align: center;
+
+            font-size: 32px;
+
+            margin: 10px 0;
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            opacity: .85;
+
+            margin-bottom: 30px;
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-bottom: 18px;
+
+            border: none;
+
+            outline: none;
+
+            border-radius: 12px;
+
+            font-size: 15px;
+        }
+
+        input:focus {
+
+            box-shadow:
+                0 0 0 3px rgba(255, 255, 255, .3);
+        }
+
+        .login-btn {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            background: white;
+
+            color: #667eea;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .message {
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255, 80, 80, .25);
+
+            text-align: center;
+
+            margin-bottom: 15px;
+        }
+
+        .signup {
+
+            text-align: center;
+
+            margin-top: 25px;
+        }
+
+        .signup a {
+
+            color: white;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+        .back {
+
+            text-align: center;
+
+            margin-top: 20px;
+        }
+
+        .back a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-card">
+
+
+        <div class="logo">
+            🤖
+        </div>
+
+
+        <h1>
+            Welcome Back
+        </h1>
+
+
+        <p class="subtitle">
+            Sign in to continue chatting with AI
+        </p>
+
+
+        {% if messages %}
+
+        {% for message in messages %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+
+
+        <form method="POST" action="{% url 'signin' %}">
+
+            {% csrf_token %}
+
+
+            <label>
+                Email Address
+            </label>
+
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+
+            <label>
+                Password
+            </label>
+
+            <input type="password" name="password" placeholder="Enter your password" required>
+
+
+            <button type="submit" class="login-btn">
+                Sign In 🚀
+            </button>
+
+        </form>
+
+
+
+        <div class="signup">
+
+            Don't have an account?
+
+            <a href="{% url 'signup' %}">
+                Create Account
+            </a>
+
+        </div>
+
+
+        <div class="back">
+
+            <a href="{% url 'home' %}">
+                ← Back to Home
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>
